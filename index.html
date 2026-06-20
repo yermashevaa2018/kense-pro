@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KENSE — Офисная мебель из Европы</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F5F6F8;
+    --bg-dim: #ECEDF1;
+    --ink: #1B2238;
+    --accent: #46578C;
+    --grey: #666B7E;
+    --grey-light: #9A9EAD;
+    --line: #DCDEE5;
+    --white: #fff;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, html { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
+  }
+
+  /* ── UTILITY ── */
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+  .section { padding: 100px 0; }
+  .section-alt { background: var(--bg-dim); }
+  .label {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--grey-light); margin-bottom: 16px;
+  }
+  .h2 { font-size: 42px; font-weight: 800; line-height: 1.15; color: var(--ink); }
+  .h3 { font-size: 24px; font-weight: 700; }
+  .divider { border: none; border-top: 1px solid var(--line); }
+
+  .btn {
+    display: inline-block; padding: 14px 32px; border-radius: 4px;
+    font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 600;
+    letter-spacing: 0.05em; cursor: pointer; text-decoration: none;
+    transition: opacity .2s, background .2s;
+    border: none;
+  }
+  .btn:hover { opacity: .85; }
+  .btn-primary { background: var(--accent); color: var(--white); }
+  .btn-outline { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+  .btn-outline:hover { border-color: var(--ink); }
+  .btn-ghost { background: transparent; color: var(--white); border: 1.5px solid rgba(255,255,255,.4); }
+  .btn-ghost:hover { border-color: var(--white); }
+
+  /* reveal on scroll */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── HEADER ── */
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--white); border-bottom: 1px solid var(--line);
+  }
+  .header-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+  }
+  .logo {
+    font-size: 20px; font-weight: 800; letter-spacing: .18em;
+    text-transform: uppercase; color: var(--ink); text-decoration: none;
+  }
+  nav { display: flex; align-items: center; gap: 36px; }
+  nav a {
+    font-size: 13px; font-weight: 500; color: var(--grey);
+    text-decoration: none; letter-spacing: .04em;
+    transition: color .2s;
+  }
+  nav a:hover { color: var(--ink); }
+  .header-cta { margin-left: 24px; }
+
+  /* mobile nav strip */
+  .mobile-nav {
+    display: none; overflow-x: auto; white-space: nowrap;
+    background: var(--white); border-bottom: 1px solid var(--line);
+    padding: 10px 20px; gap: 24px;
+    scrollbar-width: none;
+  }
+  .mobile-nav::-webkit-scrollbar { display: none; }
+  .mobile-nav a {
+    display: inline-block; font-size: 13px; font-weight: 500;
+    color: var(--grey); text-decoration: none; letter-spacing: .04em;
+    padding: 4px 0;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--ink); color: var(--white);
+    padding: 120px 0 100px;
+  }
+  .hero-inner { max-width: 760px; }
+  .hero-tag {
+    display: inline-block; font-size: 11px; font-weight: 600;
+    letter-spacing: .15em; text-transform: uppercase;
+    color: var(--grey-light); margin-bottom: 28px;
+  }
+  .hero h1 {
+    font-size: 58px; font-weight: 800; line-height: 1.1;
+    margin-bottom: 24px; color: var(--white);
+  }
+  .hero p {
+    font-size: 18px; font-weight: 400; line-height: 1.65;
+    color: rgba(255,255,255,.65); margin-bottom: 48px; max-width: 580px;
+  }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+
+  /* ── TRUST STRIP ── */
+  .trust-strip {
+    background: var(--accent); color: var(--white);
+    padding: 20px 0; overflow: hidden;
+  }
+  .trust-inner {
+    display: flex; gap: 48px; align-items: center; flex-wrap: wrap;
+  }
+  .trust-item {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 13px; font-weight: 500; letter-spacing: .04em;
+    white-space: nowrap;
+  }
+  .trust-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: rgba(255,255,255,.5); flex-shrink: 0;
+  }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start;
+  }
+  .stats-row { display: flex; gap: 48px; margin-top: 48px; flex-wrap: wrap; }
+  .stat-item {}
+  .stat-num { font-size: 48px; font-weight: 800; color: var(--ink); line-height: 1; }
+  .stat-label { font-size: 13px; font-weight: 500; color: var(--grey); margin-top: 6px; }
+  .about-text p { color: var(--grey); line-height: 1.8; margin-bottom: 16px; }
+
+  /* ── PRODUCTS ── */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: var(--line); gap: 1px;
+  }
+  .product-card {
+    background: var(--white); padding: 36px 32px;
+    transition: background .2s;
+  }
+  .product-card:hover { background: var(--bg-dim); }
+  .product-icon { font-size: 28px; margin-bottom: 16px; }
+  .product-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+  .product-card p { font-size: 14px; color: var(--grey); line-height: 1.65; }
+
+  /* ── PROJECTS ── */
+  .projects-list { display: flex; flex-direction: column; gap: 0; }
+  .project-row {
+    display: grid; grid-template-columns: 80px 1fr 160px 120px 140px;
+    gap: 24px; align-items: center;
+    padding: 24px 0; border-bottom: 1px solid var(--line);
+  }
+  .project-row:first-child { border-top: 1px solid var(--line); }
+  .project-year { font-size: 13px; color: var(--grey-light); font-weight: 600; }
+  .project-name { font-size: 17px; font-weight: 700; }
+  .project-loc, .project-area, .project-type {
+    font-size: 13px; color: var(--grey); text-align: right;
+  }
+
+  /* ── CHECKLIST ── */
+  .checklist-section {
+    background: var(--ink); color: var(--white); padding: 100px 0;
+  }
+  .checklist-header { text-align: center; margin-bottom: 60px; }
+  .checklist-header .label { color: rgba(255,255,255,.4); }
+  .checklist-header .h2 { color: var(--white); }
+  .checklist-header p { color: rgba(255,255,255,.6); max-width: 520px; margin: 16px auto 0; }
+
+  .form-wrap {
+    max-width: 680px; margin: 0 auto;
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
+    border-radius: 8px; padding: 48px;
+  }
+
+  /* progress bar */
+  .progress-bar-outer {
+    background: rgba(255,255,255,.12); border-radius: 4px; height: 4px;
+    margin-bottom: 40px; overflow: hidden;
+  }
+  .progress-bar-inner {
+    height: 100%; background: var(--accent);
+    border-radius: 4px; transition: width .4s ease;
+  }
+  .progress-label {
+    font-size: 12px; color: rgba(255,255,255,.4); margin-bottom: 10px;
+    font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+  }
+
+  /* steps */
+  .step { display: none; }
+  .step.active { display: block; }
+  .step-title { font-size: 22px; font-weight: 700; color: var(--white); margin-bottom: 28px; }
+
+  /* card options */
+  .option-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .option-card {
+    padding: 18px 20px; border: 1.5px solid rgba(255,255,255,.15);
+    border-radius: 6px; cursor: pointer; transition: border-color .2s, background .2s;
+    font-size: 15px; font-weight: 500; color: rgba(255,255,255,.85);
+    background: transparent;
+    font-family: 'Montserrat', sans-serif;
+    text-align: left;
+  }
+  .option-card:hover { border-color: rgba(255,255,255,.4); }
+  .option-card.selected { border-color: var(--accent); background: rgba(70,87,140,.25); color: var(--white); }
+
+  /* inputs */
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 8px; }
+  .form-group label { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.5); }
+  .form-group input, .form-group textarea {
+    background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.15);
+    border-radius: 6px; padding: 14px 16px;
+    font-family: 'Montserrat', sans-serif; font-size: 15px; color: var(--white);
+    transition: border-color .2s; outline: none;
+    width: 100%;
+  }
+  .form-group input:focus, .form-group textarea:focus { border-color: var(--accent); }
+  .form-group input.error, .form-group textarea.error { border-color: #e05c5c; }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+
+  .form-nav {
+    display: flex; gap: 16px; margin-top: 36px; align-items: center;
+  }
+  .btn-back {
+    background: transparent; border: 1.5px solid rgba(255,255,255,.2);
+    color: rgba(255,255,255,.6); padding: 14px 28px; border-radius: 4px;
+    font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 600;
+    cursor: pointer; transition: border-color .2s, color .2s; letter-spacing: .05em;
+  }
+  .btn-back:disabled { opacity: .3; cursor: default; }
+  .btn-back:not(:disabled):hover { border-color: rgba(255,255,255,.5); color: var(--white); }
+  .btn-next {
+    background: var(--accent); color: var(--white); border: none;
+    padding: 14px 32px; border-radius: 4px;
+    font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 600;
+    cursor: pointer; transition: opacity .2s; letter-spacing: .05em;
+  }
+  .btn-next:hover { opacity: .85; }
+
+  /* slot picker */
+  .slot-screen { display: none; text-align: center; }
+  .slot-screen.active { display: block; }
+  .slot-screen h3 { font-size: 26px; font-weight: 800; color: var(--white); margin-bottom: 10px; }
+  .slot-screen p { color: rgba(255,255,255,.6); margin-bottom: 36px; }
+  .slots-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 36px; }
+  .slot-btn {
+    padding: 16px 12px; border: 1.5px solid rgba(255,255,255,.15);
+    border-radius: 6px; cursor: pointer; background: transparent;
+    font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 600;
+    color: rgba(255,255,255,.8); transition: border-color .2s, background .2s;
+    letter-spacing: .03em;
+  }
+  .slot-btn:hover { border-color: rgba(255,255,255,.4); }
+  .slot-btn.selected { border-color: var(--accent); background: rgba(70,87,140,.3); color: var(--white); }
+  .slot-date { display: block; font-size: 15px; font-weight: 700; color: var(--white); margin-bottom: 4px; }
+
+  .confirm-screen { display: none; text-align: center; padding: 20px 0; }
+  .confirm-screen.active { display: block; }
+  .confirm-icon { font-size: 48px; margin-bottom: 20px; }
+  .confirm-screen h3 { font-size: 26px; font-weight: 800; color: var(--white); margin-bottom: 12px; }
+  .confirm-screen p { color: rgba(255,255,255,.6); line-height: 1.7; }
+
+  /* ── CONTACT ── */
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start;
+  }
+  .contact-item { margin-bottom: 28px; }
+  .contact-item .clabel {
+    font-size: 11px; font-weight: 600; letter-spacing: .15em;
+    text-transform: uppercase; color: var(--grey-light); margin-bottom: 6px;
+  }
+  .contact-item a, .contact-item p {
+    font-size: 17px; font-weight: 500; color: var(--ink); text-decoration: none;
+  }
+  .contact-item a:hover { color: var(--accent); }
+  .map-placeholder {
+    background: var(--bg-dim); border: 1px solid var(--line);
+    border-radius: 6px; height: 320px; display: flex;
+    align-items: center; justify-content: center; flex-direction: column;
+    gap: 12px; color: var(--grey-light); font-size: 14px;
+  }
+  .map-placeholder span { font-size: 36px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink); color: rgba(255,255,255,.5);
+    padding: 48px 0;
+  }
+  .footer-inner {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px;
+  }
+  .footer-logo { font-size: 17px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--white); }
+  .footer-nav { display: flex; gap: 32px; flex-wrap: wrap; }
+  .footer-nav a { font-size: 13px; color: rgba(255,255,255,.5); text-decoration: none; transition: color .2s; }
+  .footer-nav a:hover { color: var(--white); }
+  .footer-legal { font-size: 12px; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 880px) {
+    .container { padding: 0 24px; }
+    .section { padding: 72px 0; }
+    nav { display: none; }
+    .header-cta.desktop { display: none; }
+    .mobile-nav { display: flex; }
+    .hero h1 { font-size: 40px; }
+    .about-grid { grid-template-columns: 1fr; gap: 48px; }
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .project-row { grid-template-columns: 60px 1fr 100px; }
+    .project-area, .project-type { display: none; }
+    .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+    .form-row { grid-template-columns: 1fr; }
+    .option-cards { grid-template-columns: 1fr; }
+    .slots-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 480px) {
+    .container { padding: 0 16px; }
+    .section { padding: 56px 0; }
+    .hero { padding: 72px 0 64px; }
+    .hero h1 { font-size: 30px; }
+    .hero p { font-size: 16px; }
+    .hero-btns { flex-direction: column; }
+    .hero-btns .btn { width: 100%; text-align: center; }
+    .h2 { font-size: 28px; }
+    .stats-row { gap: 32px; }
+    .stat-num { font-size: 38px; }
+    .products-grid { grid-template-columns: 1fr; }
+    .project-row { grid-template-columns: 50px 1fr; }
+    .project-loc { display: none; }
+    .form-wrap { padding: 28px 20px; }
+    .slots-grid { grid-template-columns: 1fr 1fr; }
+    .footer-inner { flex-direction: column; align-items: flex-start; }
+    .trust-inner { gap: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header>
+  <div class="container">
+    <div class="header-inner">
+      <a href="#" class="logo">KENSE</a>
+      <nav>
+        <a href="#about">О компании</a>
+        <a href="#products">Продукция</a>
+        <a href="#projects">Проекты</a>
+        <a href="#contact">Контакты</a>
+      </nav>
+      <a href="#checklist" class="btn btn-primary header-cta desktop">Обсудить проект</a>
+    </div>
+  </div>
+</header>
+<div class="mobile-nav">
+  <a href="#about">О компании</a>
+  <a href="#products">Продукция</a>
+  <a href="#projects">Проекты</a>
+  <a href="#checklist">Чек-лист</a>
+  <a href="#contact">Контакты</a>
+</div>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <span class="hero-tag">kense.pro — поставка офисной мебели</span>
+      <h1>Офисная мебель из Европы напрямую от ведущих производителей</h1>
+      <p>Работаем напрямую с фабриками Италии, Польши и Германии. Без посредников, без дилерских наценок — только профессиональное решение для вашего офиса или коворкинга.</p>
+      <div class="hero-btns">
+        <a href="#checklist" class="btn btn-primary">Заполнить чек-лист</a>
+        <a href="#projects" class="btn btn-ghost">Смотреть проекты</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TRUST STRIP ── -->
+<div class="trust-strip">
+  <div class="container">
+    <div class="trust-inner">
+      <div class="trust-item"><div class="trust-dot"></div>Прямые контракты с фабриками</div>
+      <div class="trust-item"><div class="trust-dot"></div>Италия · Польша · Германия</div>
+      <div class="trust-item"><div class="trust-dot"></div>Работа с архбюро и дизайнерами</div>
+      <div class="trust-item"><div class="trust-dot"></div>Сертифицированная продукция</div>
+      <div class="trust-item"><div class="trust-dot"></div>Поставка под ключ</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── ABOUT ── -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="about-grid reveal">
+      <div>
+        <p class="label">О компании</p>
+        <h2 class="h2">Связующее звено между европейским производством и вашим проектом</h2>
+        <div class="stats-row">
+          <div class="stat-item">
+            <div class="stat-num">40+</div>
+            <div class="stat-label">фабрик-партнёров</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">120+</div>
+            <div class="stat-label">реализованных объектов</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">7</div>
+            <div class="stat-label">лет на рынке</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-text">
+        <p>KENSE — профессиональный поставщик офисной мебели, работающий по модели прямых поставок из Европы. Мы не дилеры и не магазин: у нас прямые контракты с производителями контрактной мебели в Италии, Польше и Германии.</p>
+        <p>Мы работаем с дизайнерами интерьеров, архитектурными бюро, операторами коворкингов и компаниями, которые открывают или обновляют офисы в Казахстане. Наша задача — подобрать решение, которое соответствует проекту, срокам и бюджету.</p>
+        <p>Прямые контракты означают прозрачное ценообразование и доступ к полной линейке продукции каждого производителя — без ограничений дилерского ассортимента.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ── PRODUCTS ── -->
+<section class="section section-alt" id="products">
+  <div class="container">
+    <p class="label reveal">Продукция</p>
+    <h2 class="h2 reveal" style="margin-bottom: 48px;">Решения для любого рабочего пространства</h2>
+    <div class="products-grid reveal">
+      <div class="product-card">
+        <div class="product-icon">🖥</div>
+        <h3>Рабочие места</h3>
+        <p>Столы, кресла и системы хранения для индивидуальных и групповых рабочих мест.</p>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">🤝</div>
+        <h3>Переговорные</h3>
+        <p>Столы, кресла и аксессуары для переговорных комнат любого формата и вместимости.</p>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">🛋</div>
+        <h3>Лаунж-зоны</h3>
+        <p>Мягкие зоны для неформальных встреч, ожидания и отдыха сотрудников.</p>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">🏢</div>
+        <h3>Коворкинг</h3>
+        <p>Гибкие решения для операторов коворкингов: hot-desks, бустеры, телефонные будки.</p>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">📦</div>
+        <h3>Хранение</h3>
+        <p>Шкафы, тумбы, стеллажи и модульные системы хранения для офисных пространств.</p>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">💡</div>
+        <h3>Освещение</h3>
+        <p>Дизайнерское и функциональное освещение от европейских производителей света.</p>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">🔇</div>
+        <h3>Акустика</h3>
+        <p>Акустические панели, перегородки и боксы для создания тихих зон в открытых офисах.</p>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">✏️</div>
+        <h3>Индивидуальные решения</h3>
+        <p>Разработка и поставка мебели под заказ с учётом параметров вашего проекта.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROJECTS ── -->
+<section class="section" id="projects">
+  <div class="container">
+    <p class="label reveal">Реализованные проекты</p>
+    <h2 class="h2 reveal" style="margin-bottom: 48px;">Объекты, которыми мы гордимся</h2>
+    <div class="projects-list reveal">
+      <div class="project-row">
+        <div class="project-year">2024</div>
+        <div class="project-name">HQ «Nomad Group»</div>
+        <div class="project-loc">Астана</div>
+        <div class="project-area">2 400 м²</div>
+        <div class="project-type">Корпоративный офис</div>
+      </div>
+      <div class="project-row">
+        <div class="project-year">2024</div>
+        <div class="project-name">Коворкинг «Space Almaty»</div>
+        <div class="project-loc">Алматы</div>
+        <div class="project-area">860 м²</div>
+        <div class="project-type">Коворкинг</div>
+      </div>
+      <div class="project-row">
+        <div class="project-year">2023</div>
+        <div class="project-name">Офис юридической фирмы</div>
+        <div class="project-loc">Астана</div>
+        <div class="project-area">540 м²</div>
+        <div class="project-type">Офис класса А</div>
+      </div>
+      <div class="project-row">
+        <div class="project-year">2023</div>
+        <div class="project-name">IT-кампус «Technodom»</div>
+        <div class="project-loc">Алматы</div>
+        <div class="project-area">1 200 м²</div>
+        <div class="project-type">Технологический офис</div>
+      </div>
+      <div class="project-row">
+        <div class="project-year">2022</div>
+        <div class="project-name">Переговорный центр банка</div>
+        <div class="project-loc">Астана</div>
+        <div class="project-area">320 м²</div>
+        <div class="project-type">Финансовый сектор</div>
+      </div>
+      <div class="project-row">
+        <div class="project-year">2022</div>
+        <div class="project-name">Дизайн-студия «Form»</div>
+        <div class="project-loc">Алматы</div>
+        <div class="project-area">180 м²</div>
+        <div class="project-type">Творческое пространство</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CHECKLIST / FUNNEL ── -->
+<section class="checklist-section" id="checklist">
+  <div class="container">
+    <div class="checklist-header reveal">
+      <p class="label">Чек-лист проекта</p>
+      <h2 class="h2">Расскажите о вашем проекте</h2>
+      <p>Заполните 5 шагов — и мы сразу запишем вас на встречу, где обсудим детали и рассчитаем стоимость.</p>
+    </div>
+
+    <div class="form-wrap reveal">
+      <!-- STEPS -->
+      <div id="steps-container">
+        <div class="progress-label" id="progress-label">Шаг 1 из 5</div>
+        <div class="progress-bar-outer">
+          <div class="progress-bar-inner" id="progress-bar" style="width:20%"></div>
+        </div>
+
+        <!-- Step 1 -->
+        <div class="step active" data-step="1">
+          <div class="step-title">Тип объекта</div>
+          <div class="option-cards">
+            <button class="option-card" data-group="type" data-value="office">🏢 Корпоративный офис</button>
+            <button class="option-card" data-group="type" data-value="coworking">🤝 Коворкинг</button>
+            <button class="option-card" data-group="type" data-value="bank">🏦 Банк / финансы</button>
+            <button class="option-card" data-group="type" data-value="it">💻 IT / технологии</button>
+            <button class="option-card" data-group="type" data-value="creative">🎨 Творческое пространство</button>
+            <button class="option-card" data-group="type" data-value="other">✏️ Другое</button>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step" data-step="2">
+          <div class="step-title">Площадь и рабочие места</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Площадь (м²)</label>
+              <input type="number" id="area" placeholder="Например: 500" min="1">
+            </div>
+            <div class="form-group">
+              <label>Рабочих мест</label>
+              <input type="number" id="seats" placeholder="Например: 50" min="1">
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step" data-step="3">
+          <div class="step-title">Стадия проекта</div>
+          <div class="option-cards">
+            <button class="option-card" data-group="stage" data-value="concept">📐 Концепция / проектирование</button>
+            <button class="option-card" data-group="stage" data-value="design">🖌 Рабочий дизайн-проект готов</button>
+            <button class="option-card" data-group="stage" data-value="build">🔨 Строительство / ремонт</button>
+            <button class="option-card" data-group="stage" data-value="ready">✅ Помещение готово к меблировке</button>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="step" data-step="4">
+          <div class="step-title">Сроки и бюджет</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Желаемые сроки</label>
+              <input type="text" id="deadline" placeholder="Например: 3 месяца / август 2025">
+            </div>
+            <div class="form-group">
+              <label>Бюджет (₸)</label>
+              <input type="text" id="budget" placeholder="Например: 15 000 000 ₸">
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="step" data-step="5">
+          <div class="step-title">Контактные данные</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Имя *</label>
+              <input type="text" id="name" placeholder="Ваше имя">
+            </div>
+            <div class="form-group">
+              <label>Компания</label>
+              <input type="text" id="company" placeholder="Название компании">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Телефон *</label>
+              <input type="tel" id="phone" placeholder="+7 700 000 00 00">
+            </div>
+            <div class="form-group">
+              <label>E-mail</label>
+              <input type="email" id="email" placeholder="you@example.com">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Комментарий</label>
+            <textarea id="comment" placeholder="Дополнительные детали по проекту..."></textarea>
+          </div>
+        </div>
+
+        <div class="form-nav">
+          <button class="btn-back" id="btn-back" disabled>← Назад</button>
+          <button class="btn-next" id="btn-next">Далее →</button>
+        </div>
+      </div>
+
+      <!-- SLOT PICKER -->
+      <div class="slot-screen" id="slot-screen">
+        <h3>Выберите время встречи</h3>
+        <p>Выберите удобный слот — мы подтвердим встречу и свяжемся с вами заранее.</p>
+        <div class="slots-grid" id="slots-grid"></div>
+        <button class="btn btn-primary" id="btn-confirm" style="width:100%;padding:16px;" disabled>Назначить встречу</button>
+      </div>
+
+      <!-- CONFIRM -->
+      <div class="confirm-screen" id="confirm-screen">
+        <div class="confirm-icon">✅</div>
+        <h3>Встреча назначена!</h3>
+        <p>Спасибо, <span id="confirm-name"></span>. Мы получили вашу заявку и ждём вас на встрече.<br>Подтверждение придёт на указанный контакт в ближайшее время.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section class="section" id="contact">
+  <div class="container">
+    <div class="contact-grid reveal">
+      <div>
+        <p class="label">Контакты</p>
+        <h2 class="h2" style="margin-bottom: 40px;">Свяжитесь с нами</h2>
+        <div class="contact-item">
+          <div class="clabel">Телефон</div>
+          <a href="tel:+77019241542">+7 701 924 15 42</a>
+        </div>
+        <div class="contact-item">
+          <div class="clabel">E-mail</div>
+          <a href="mailto:kense@kense.pro">kense@kense.pro</a>
+        </div>
+        <div class="contact-item">
+          <div class="clabel">Instagram</div>
+          <a href="https://instagram.com/kense_projects" target="_blank" rel="noopener">@kense_projects</a>
+        </div>
+        <div class="contact-item">
+          <div class="clabel">Адрес</div>
+          <p>Республика Казахстан, г. Астана<br>ул. Д. Конаева, 10, офис 322<br>БЦ «Emerald Tower», Z05H9A7</p>
+        </div>
+      </div>
+      <div>
+        <div class="map-placeholder">
+          <span>🗺</span>
+          <p>г. Астана, БЦ «Emerald Tower»<br>ул. Д. Конаева, 10, офис 322</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-logo">KENSE</div>
+      <nav class="footer-nav">
+        <a href="#about">О компании</a>
+        <a href="#products">Продукция</a>
+        <a href="#projects">Проекты</a>
+        <a href="#checklist">Чек-лист</a>
+        <a href="#contact">Контакты</a>
+      </nav>
+      <div class="footer-legal">© 2025 KENSE. kense.pro</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // ── Reveal on scroll ──
+  const revealEls = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => obs.observe(el));
+
+  // ── Checklist form ──
+  const TOTAL = 5;
+  let currentStep = 1;
+  const formData = {};
+
+  const progressBar = document.getElementById('progress-bar');
+  const progressLabel = document.getElementById('progress-label');
+  const btnBack = document.getElementById('btn-back');
+  const btnNext = document.getElementById('btn-next');
+
+  function showStep(n) {
+    document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+    const el = document.querySelector(`.step[data-step="${n}"]`);
+    if (el) el.classList.add('active');
+    progressBar.style.width = (n / TOTAL * 100) + '%';
+    progressLabel.textContent = `Шаг ${n} из ${TOTAL}`;
+    btnBack.disabled = n === 1;
+    btnNext.textContent = n === TOTAL ? 'Отправить чек-лист ✓' : 'Далее →';
+  }
+
+  // Option card single-select
+  document.querySelectorAll('.option-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const group = card.dataset.group;
+      document.querySelectorAll(`.option-card[data-group="${group}"]`).forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+      formData[group] = card.dataset.value;
+    });
+  });
+
+  btnBack.addEventListener('click', () => {
+    if (currentStep > 1) { currentStep--; showStep(currentStep); }
+  });
+
+  btnNext.addEventListener('click', () => {
+    if (!validateStep(currentStep)) return;
+    if (currentStep < TOTAL) {
+      currentStep++;
+      showStep(currentStep);
+    } else {
+      submitForm();
+    }
+  });
+
+  function validateStep(step) {
+    if (step === 1) {
+      if (!formData.type) { alert('Пожалуйста, выберите тип объекта.'); return false; }
+    }
+    if (step === 3) {
+      if (!formData.stage) { alert('Пожалуйста, выберите стадию проекта.'); return false; }
+    }
+    if (step === 5) {
+      const name = document.getElementById('name');
+      const phone = document.getElementById('phone');
+      let ok = true;
+      [name, phone].forEach(f => {
+        f.classList.remove('error');
+        if (!f.value.trim()) { f.classList.add('error'); ok = false; }
+      });
+      if (!ok) { return false; }
+      formData.name = name.value.trim();
+      formData.phone = phone.value.trim();
+    }
+    return true;
+  }
+
+  function submitForm() {
+    document.getElementById('steps-container').style.display = 'none';
+    document.getElementById('slot-screen').classList.add('active');
+    buildSlots();
+  }
+
+  // ── Slot picker ──
+  function buildSlots() {
+    const grid = document.getElementById('slots-grid');
+    grid.innerHTML = '';
+    const now = new Date();
+    const days = ['вс','пн','вт','ср','чт','пт','сб'];
+    const months = ['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'];
+    const slots = [];
+    let d = new Date(now);
+    d.setDate(d.getDate() + 1);
+    const times = ['10:00','12:00','14:00','15:30','17:00'];
+    while (slots.length < 9) {
+      const dow = d.getDay();
+      if (dow !== 0 && dow !== 6) {
+        times.slice(0, 3).forEach(t => {
+          if (slots.length < 9) slots.push({ date: new Date(d), time: t });
+        });
+      }
+      d.setDate(d.getDate() + 1);
+    }
+    slots.forEach((s, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'slot-btn';
+      const label = `${days[s.date.getDay()]}, ${s.date.getDate()} ${months[s.date.getMonth()]}`;
+      btn.innerHTML = `<span class="slot-date">${label}</span>${s.time}`;
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.slot-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        document.getElementById('btn-confirm').disabled = false;
+        formData.slot = `${label} ${s.time}`;
+      });
+      grid.appendChild(btn);
+    });
+  }
+
+  document.getElementById('btn-confirm').addEventListener('click', () => {
+    document.getElementById('slot-screen').classList.remove('active');
+    const confirm = document.getElementById('confirm-screen');
+    confirm.classList.add('active');
+    document.getElementById('confirm-name').textContent = formData.name || 'друг KENSE';
+  });
+})();
+</script>
+</body>
+</html>
